@@ -157,13 +157,13 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                 fields:
                 [
                     Field("Supplier Number", FieldType.Text, "The supplier's number in the ERP.", required: true),
-                    Field("Category", FieldType.MultiSelection, "What the supplier delivers.", PurchaseCategories),
+                    Field("Category", FieldType.Selection, "What the supplier delivers.", PurchaseCategories, cardinality: FieldCardinality.Multiple),
                     Field("Contact Person", FieldType.Text, "Who to talk to at the supplier."),
                     Field("Email", FieldType.Text, "The contact's e-mail address."),
                     Field("Phone", FieldType.Text, "The contact's phone number."),
                     Field("Country", FieldType.Text, "Where the supplier is based."),
                     Field("Rating", FieldType.Rating, "How well the supplier performs.", onCreate: false),
-                    Field("Certifications", FieldType.MultiSelection, "The certifications the supplier holds.", ["ISO 9001", "ISO 14001", "ISO/IEC 27001", "ISO 45001"], details: true),
+                    Field("Certifications", FieldType.Selection, "The certifications the supplier holds.", ["ISO 9001", "ISO 14001", "ISO/IEC 27001", "ISO 45001"], details: true, cardinality: FieldCardinality.Multiple),
                     Field("Payment Terms", FieldType.Selection, "The standard payment terms.", PaymentTerms, details: true)
                 ],
                 priorities: [],

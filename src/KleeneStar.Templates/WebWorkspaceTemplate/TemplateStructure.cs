@@ -68,6 +68,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
         /// <param name="required">Whether it has to be answered.</param>
         /// <param name="onCreate">Whether it is asked when an object is created.</param>
         /// <param name="portal">Whether customers are asked it in the portal.</param>
+        /// <param name="cardinality">Whether the field accepts one value or multiple values.</param>
         /// <returns>The field.</returns>
         public static WorkspaceTemplateField Field
         (
@@ -78,13 +79,15 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
             bool details = false,
             bool required = false,
             bool onCreate = true,
-            bool portal = false
+            bool portal = false,
+            FieldCardinality cardinality = FieldCardinality.Single
         )
         {
             return new WorkspaceTemplateField
             {
                 Name = name,
                 Type = type,
+                Cardinality = cardinality,
                 Description = description,
                 Options = options ?? [],
                 Tab = details ? WorkspaceTemplateField.DetailsTab : WorkspaceTemplateField.GeneralTab,
@@ -630,6 +633,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                         Description = K(x.Description),
                         Icon = x.Icon,
                         Type = x.Type,
+                        Cardinality = x.Cardinality,
                         Options = [.. x.Options.Select(o => IsCode(o) ? o : K(o))],
                         Required = x.Required,
                         Tab = K(x.Tab),

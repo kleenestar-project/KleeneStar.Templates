@@ -175,8 +175,8 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                     Field("Department", FieldType.Selection, "The department the person joins.", Departments),
                     Field("Manager", FieldType.User, "The person's line manager."),
                     Field("Buddy", FieldType.User, "The colleague who helps the person settle in."),
-                    Field("Equipment", FieldType.MultiSelection, "What has to be ready on the first day.", ["Laptop", "Monitor", "Phone", "Headset", "Access card", "Desk"]),
-                    Field("Accounts", FieldType.MultiSelection, "The accounts that have to be set up.", ["E-mail", "VPN", "ERP", "CRM", "Ticket system", "Code hosting"]),
+                    Field("Equipment", FieldType.Selection, "What has to be ready on the first day.", ["Laptop", "Monitor", "Phone", "Headset", "Access card", "Desk"], cardinality: FieldCardinality.Multiple),
+                    Field("Accounts", FieldType.Selection, "The accounts that have to be set up.", ["E-mail", "VPN", "ERP", "CRM", "Ticket system", "Code hosting"], cardinality: FieldCardinality.Multiple),
                     Field("Welcome Plan", FieldType.Multiline, "What happens in the first weeks.", details: true)
                 ],
                 workflow: Workflow

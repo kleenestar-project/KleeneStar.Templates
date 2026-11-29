@@ -194,7 +194,7 @@ namespace KleeneStar.Templates.Test.WebWorkspaceTemplate
         {
             var selecting = new[]
             {
-                FieldType.Selection, FieldType.MultiSelection, FieldType.Radio, FieldType.Choice, FieldType.Tile
+                FieldType.Selection, FieldType.Selection, FieldType.Radio, FieldType.Choice, FieldType.Tile
             };
 
             foreach (var (template, @class) in AllClasses)
