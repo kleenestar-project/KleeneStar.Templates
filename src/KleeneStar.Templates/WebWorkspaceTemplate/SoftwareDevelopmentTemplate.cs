@@ -273,7 +273,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                 fields:
                 [
                     Field("Repository", FieldType.Reference, "The repository the pipeline builds.", required: true),
-                    Field("Trigger", FieldType.MultiSelection, "What starts a run.", ["Push", "Pull request", "Schedule", "Tag", "Manual"]),
+                    Field("Trigger", FieldType.Selection, "What starts a run.", ["Push", "Pull request", "Schedule", "Tag", "Manual"], cardinality: FieldCardinality.Multiple),
                     Field("Branch Pattern", FieldType.Text, "The branches the pipeline runs on, e.g. main or release/*."),
                     Field("Target Environment", FieldType.Selection, "Where the pipeline deploys to.", Environments),
                     Field("Health", FieldType.TrafficLight, "How reliably the pipeline has been passing."),
