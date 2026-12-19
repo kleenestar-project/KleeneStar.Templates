@@ -28,6 +28,7 @@ namespace KleeneStar.Templates
     /// </remarks>
     [Name("kleenestar.templates:plugin.name")]
     [Description("kleenestar.templates:plugin.description")]
+    [Icon("/assets/img/kleenestar.templates.svg")]
     [Application<KleeneStarApplication>()]
     [Dependency("webexpress.webapp")]
     [Dependency("kleenestar.core")]
