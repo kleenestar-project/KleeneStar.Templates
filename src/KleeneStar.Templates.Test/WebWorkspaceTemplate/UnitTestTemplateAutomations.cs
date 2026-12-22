@@ -77,7 +77,7 @@ namespace KleeneStar.Templates.Test.WebWorkspaceTemplate
 
             var rule = Assert.Single(created);
             Assert.Equal("Welcome", rule.Name);
-            Assert.Equal(ClassId, rule.ClassId);
+            Assert.Equal(ClassId, Assert.Single(rule.ClassIds));
             Assert.Equal(AuthorId, rule.RunAsId);
             Assert.Equal(AutomationRuleState.Active, rule.State);
             Assert.Equal("comment Welcome, author.", rule.Actions);
