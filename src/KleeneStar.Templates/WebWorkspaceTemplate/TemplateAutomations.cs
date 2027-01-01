@@ -98,7 +98,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                 {
                     Id = Guid.NewGuid(),
                     WorkspaceId = application.WorkspaceId,
-                    ClassId = @class?.Id,
+                    ClassIds = @class is null ? [] : [@class.Id],
                     Name = name,
                     Description = WorkspaceTemplateProcesses.Text(automation.Description, culture),
                     Trigger = automation.Trigger,
