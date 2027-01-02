@@ -150,10 +150,10 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                     Approval
                     (
                         "Order approval",
-                        "An order is approved before it is placed. From the limit on, the budget head approves as well; the condition of the step names the limit and whether the net or the gross amount counts.",
+                        "An order is approved before it is placed. From the limit on, the head of the unit the budget item belongs to approves as well; the condition of the step names the limit and whether the net or the gross amount counts.",
                         [
                             Step("Purchasing", "any {creator} within 48h"),
-                            Step("Budget head", $"any {{creator}} if {FieldOf("Net Amount")} is null or {FieldOf("Net Amount")} >= 2500")
+                            Step("Budget head", $"any @supervisor@{FieldOf("Budget Item")} else {{creator}} if {FieldOf("Net Amount")} is null or {FieldOf("Net Amount")} >= 2500")
                         ],
                         request: "Approval",
                         approved: "Approved",

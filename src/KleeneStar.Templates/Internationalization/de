@@ -1525,7 +1525,7 @@ text.current_stock=Aktueller Bestand
 text.how_many_were_available_when_the_order_w_a191c04a=Wie viele verfügbar waren, als die Bestellung angefordert wurde.
 text.approved_not_yet_sent_to_the_supplier=Genehmigt, noch nicht an den Lieferanten gesendet.
 text.approve_again=Erneut genehmigen
-text.an_order_is_approved_before_it_is_placed_ef2ebde2=Eine Bestellung wird genehmigt, bevor sie ausgelöst wird. Ab der Grenze genehmigt zusätzlich die Haushaltsleitung; die Bedingung der Stufe nennt die Grenze und ob der Netto- oder der Bruttobetrag zählt.
+text.an_order_is_approved_before_it_is_placed_1a6916dd=Eine Bestellung wird genehmigt, bevor sie ausgelöst wird. Ab der Grenze genehmigt zusätzlich die Leitung der Einheit, zu der die Haushaltsstelle gehört; die Bedingung der Stufe nennt die Grenze und ob der Netto- oder der Bruttobetrag zählt.
 text.purchasing=Einkauf
 text.budget_head=Haushaltsleitung
 

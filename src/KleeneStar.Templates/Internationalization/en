@@ -1526,7 +1526,7 @@ text.current_stock=Current Stock
 text.how_many_were_available_when_the_order_w_a191c04a=How many were available when the order was requested.
 text.approved_not_yet_sent_to_the_supplier=Approved, not yet sent to the supplier.
 text.approve_again=Approve again
-text.an_order_is_approved_before_it_is_placed_ef2ebde2=An order is approved before it is placed. From the limit on, the budget head approves as well; the condition of the step names the limit and whether the net or the gross amount counts.
+text.an_order_is_approved_before_it_is_placed_1a6916dd=An order is approved before it is placed. From the limit on, the head of the unit the budget item belongs to approves as well; the condition of the step names the limit and whether the net or the gross amount counts.
 text.purchasing=Purchasing
 text.budget_head=Budget head
 
