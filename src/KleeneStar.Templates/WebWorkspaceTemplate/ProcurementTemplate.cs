@@ -86,11 +86,24 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                     Field("PO Number", FieldType.Text, "The number of the purchase order.", required: true),
                     Field("Supplier", FieldType.Reference, "Who the order is placed with.", required: true),
                     Field("Category", FieldType.Selection, "What is bought.", PurchaseCategories),
-                    Field("Net Amount", FieldType.Number, "The order value before tax.", required: true),
+                    Field("Device Type", FieldType.Text, "What kind of device is bought, for example a smartphone."),
+                    Field("Model", FieldType.Text, "The model or edition."),
+                    Field("Quantity", FieldType.Number, "How many are ordered."),
+                    Field("Unit Price", FieldType.Number, "The price of one piece before tax."),
+                    Field("Tax Rate", FieldType.Number, "The tax rate in percent, for example 19."),
+                    Field("Net Amount", FieldType.Number, "The order value before tax."),
+                    Field("Gross Amount", FieldType.Number, "The order value including tax."),
                     Field("Currency", FieldType.Selection, "The currency of the order.", Currencies),
                     Field("Cost Center", FieldType.Text, "Where the cost is booked."),
+                    Field("Budget Item", FieldType.Text, "The budget item the order is paid from."),
                     Field("Buyer", FieldType.User, "Who places and follows up the order."),
                     Field("Requested Delivery", FieldType.Date, "When the goods are needed."),
+                    Field("Expected Delivery", FieldType.Date, "When the supplier expects to deliver."),
+                    Field("Storage Location", FieldType.Text, "Where the goods are delivered to."),
+                    Field("Received Quantity", FieldType.Number, "How many have arrived so far.", onCreate: false),
+                    Field("Serial Numbers", FieldType.Multiline, "The serial numbers of the delivered devices, one per line.", onCreate: false),
+                    Field("Current Stock", FieldType.Number, "How many were available when the order was requested.", details: true, onCreate: false),
+                    Field("Inventory", FieldType.Text, "The workspace whose stock the order replenishes.", details: true, onCreate: false),
                     Field("Incoterms", FieldType.Selection, "Who bears transport and risk.", ["EXW", "FCA", "CPT", "DAP", "DDP"], details: true),
                     Field("Payment Terms", FieldType.Selection, "The agreed payment terms.", PaymentTerms, details: true),
                     Field("Order Lines", FieldType.Multiline, "What is ordered, in which quantity, at which price.", details: true)
@@ -109,6 +122,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                     [
                         Status("Draft", WorkspaceTemplateStatus.ToDo, "Being drafted."),
                         Status("Approval", WorkspaceTemplateStatus.Waiting, "Waiting for approval."),
+                        Status("Approved", WorkspaceTemplateStatus.InProgress, "Approved, not yet sent to the supplier."),
                         Status("Ordered", WorkspaceTemplateStatus.InProgress, "Sent to the supplier."),
                         Status("Partially Delivered", WorkspaceTemplateStatus.InProgress, "Part of the order has arrived."),
                         Status("Delivered", WorkspaceTemplateStatus.Done, "Everything has arrived."),
@@ -117,17 +131,36 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                     ],
                     [
                         Transition("Submit", "Draft", "Approval"),
-                        Transition("Approve", "Approval", "Ordered"),
+                        Transition("Approve", "Approval", "Approved", "approval.granted"),
                         Transition("Return", "Approval", "Draft"),
+                        Transition("Approve again", "Approved", "Approval"),
+                        Transition("Order", "Approved", "Ordered", "approval.granted"),
                         Transition("Partial delivery", "Ordered", "Partially Delivered"),
                         Transition("Complete delivery", "Ordered", "Delivered"),
                         Transition("Complete delivery", "Partially Delivered", "Delivered"),
                         Transition("Close", "Delivered", "Closed"),
                         Transition("Cancel", "Draft", "Cancelled"),
                         Transition("Cancel", "Approval", "Cancelled"),
+                        Transition("Cancel", "Approved", "Cancelled"),
                         Transition("Cancel", "Ordered", "Cancelled")
                     ]
                 ),
+                approvals:
+                [
+                    Approval
+                    (
+                        "Order approval",
+                        "An order is approved before it is placed. From the limit on, the budget head approves as well; the condition of the step names the limit and whether the net or the gross amount counts.",
+                        [
+                            Step("Purchasing", "any {creator} within 48h"),
+                            Step("Budget head", $"any {{creator}} if {FieldOf("Net Amount")} is null or {FieldOf("Net Amount")} >= 2500")
+                        ],
+                        request: "Approval",
+                        approved: "Approved",
+                        rejected: "Draft",
+                        decisive: ["Supplier", "Quantity", "Unit Price", "Tax Rate", "Net Amount", "Gross Amount", "Currency", "Cost Center", "Budget Item"]
+                    )
+                ],
                 calendars: [BusinessHours],
                 slas:
                 [

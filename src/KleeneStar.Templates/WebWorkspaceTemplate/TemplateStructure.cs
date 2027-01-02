@@ -69,6 +69,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
         /// <param name="onCreate">Whether it is asked when an object is created.</param>
         /// <param name="portal">Whether customers are asked it in the portal.</param>
         /// <param name="cardinality">Whether the field accepts one value or multiple values.</param>
+        /// <param name="unique">Whether no two objects may carry the same value.</param>
         /// <returns>The field.</returns>
         public static WorkspaceTemplateField Field
         (
@@ -80,7 +81,8 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
             bool required = false,
             bool onCreate = true,
             bool portal = false,
-            FieldCardinality cardinality = FieldCardinality.Single
+            FieldCardinality cardinality = FieldCardinality.Single,
+            bool unique = false
         )
         {
             return new WorkspaceTemplateField
@@ -92,6 +94,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                 Options = options ?? [],
                 Tab = details ? WorkspaceTemplateField.DetailsTab : WorkspaceTemplateField.GeneralTab,
                 Required = required,
+                Unique = unique,
                 OnCreate = onCreate,
                 Portal = portal
             };
@@ -142,10 +145,12 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
         /// <param name="name">What the button moving an object reads.</param>
         /// <param name="from">The state it leaves.</param>
         /// <param name="to">The state it enters.</param>
+        /// <param name="validator">What has to hold when it is executed: an expression over the
+        /// validators the core ships.</param>
         /// <returns>The transition.</returns>
-        public static WorkspaceTemplateTransition Transition(string name, string from, string to)
+        public static WorkspaceTemplateTransition Transition(string name, string from, string to, string validator = null)
         {
-            return new WorkspaceTemplateTransition { Name = name, From = from, To = to };
+            return new WorkspaceTemplateTransition { Name = name, From = from, To = to, Validator = validator };
         }
 
         /// <summary>
@@ -348,20 +353,29 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                 Status("Planned", WorkspaceTemplateStatus.ToDo, "Planned, not yet ordered."),
                 Status("Ordered", WorkspaceTemplateStatus.ToDo, "Ordered, not yet received."),
                 Status("In Stock", WorkspaceTemplateStatus.InProgress, "Received and available, not yet deployed."),
+                Status("Reserved", WorkspaceTemplateStatus.InProgress, "Set aside for a request and being prepared."),
                 Status("In Use", WorkspaceTemplateStatus.InProgress, "Deployed and in operation."),
+                Status("In Inspection", WorkspaceTemplateStatus.Waiting, "Returned and being inspected before it is available again."),
                 Status("In Maintenance", WorkspaceTemplateStatus.Waiting, "Temporarily out of operation for repair or service."),
                 Status("Retired", WorkspaceTemplateStatus.Done, "Taken out of operation and disposed of.", end: true)
             ],
             [
                 Transition("Order", "Planned", "Ordered"),
                 Transition("Receive", "Ordered", "In Stock"),
+                Transition("Reserve", "In Stock", "Reserved"),
+                Transition("Release", "Reserved", "In Stock"),
+                Transition("Hand over", "Reserved", "In Use"),
                 Transition("Deploy", "In Stock", "In Use"),
+                Transition("Take back", "In Use", "In Inspection"),
+                Transition("Inspection passed", "In Inspection", "In Stock"),
+                Transition("Send to maintenance", "In Inspection", "In Maintenance"),
                 Transition("Send to maintenance", "In Use", "In Maintenance"),
                 Transition("Return to service", "In Maintenance", "In Use"),
                 Transition("Return to stock", "In Use", "In Stock"),
                 Transition("Retire", "In Use", "Retired"),
                 Transition("Retire", "In Stock", "Retired"),
-                Transition("Retire", "In Maintenance", "Retired")
+                Transition("Retire", "In Maintenance", "Retired"),
+                Transition("Retire", "In Inspection", "Retired")
             ]
         );
 
@@ -636,6 +650,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                         Cardinality = x.Cardinality,
                         Options = [.. x.Options.Select(o => IsCode(o) ? o : K(o))],
                         Required = x.Required,
+                        Unique = x.Unique,
                         Tab = K(x.Tab),
                         OnCreate = x.OnCreate,
                         Portal = x.Portal
@@ -674,7 +689,10 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                                 Name = K(x.Name),
                                 Description = K(x.Description),
                                 From = K(x.From),
-                                To = K(x.To)
+                                To = K(x.To),
+                                Guard = x.Guard,
+                                Validator = x.Validator,
+                                PostFunctions = x.PostFunctions
                             })
                         ]
                     },
@@ -716,7 +734,8 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                         RequestState = K(x.RequestState),
                         ApprovedState = K(x.ApprovedState),
                         RejectedState = K(x.RejectedState),
-                        AllowSelfApproval = x.AllowSelfApproval
+                        AllowSelfApproval = x.AllowSelfApproval,
+                        DecisiveFields = [.. x.DecisiveFields.Select(f => SystemAttributes.Contains(f) ? f : K(f))]
                     })
                 ]
             };

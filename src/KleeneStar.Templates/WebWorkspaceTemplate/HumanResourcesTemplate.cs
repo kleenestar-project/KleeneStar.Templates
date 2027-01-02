@@ -86,6 +86,7 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                     Field("Personnel Number", FieldType.Text, "The internal employee number.", required: true),
                     Field("Department", FieldType.Selection, "The department the employee works in.", Departments, required: true),
                     Field("Job Title", FieldType.Text, "The employee's job title."),
+                    Field("Account", FieldType.User, "The account the employee signs in with. Each account belongs to one employee.", unique: true),
                     Field("Manager", FieldType.User, "The employee's line manager."),
                     Field("Employment Type", FieldType.Radio, "How the employee is employed.", ["Full-time", "Part-time", "Fixed-term", "Contractor", "Intern"]),
                     Field("Entry Date", FieldType.Date, "The first working day."),

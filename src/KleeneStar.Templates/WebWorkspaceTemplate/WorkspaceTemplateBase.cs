@@ -207,8 +207,9 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
         /// <param name="request">The state that requests it.</param>
         /// <param name="approved">The state an approved object moves to.</param>
         /// <param name="rejected">The state a rejected object moves to.</param>
+        /// <param name="decisive">The fields whose later change requests the approval again.</param>
         /// <returns>The policy.</returns>
-        protected static WorkspaceTemplateApproval Approval(string name, string description, IEnumerable<string> steps, string request, string approved, string rejected)
+        protected static WorkspaceTemplateApproval Approval(string name, string description, IEnumerable<string> steps, string request, string approved, string rejected, IReadOnlyList<string> decisive = null)
         {
             return new WorkspaceTemplateApproval
             {
@@ -217,8 +218,20 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                 Steps = string.Join("\n", steps),
                 RequestState = request,
                 ApprovedState = approved,
-                RejectedState = rejected
+                RejectedState = rejected,
+                DecisiveFields = decisive ?? []
             };
+        }
+
+        /// <summary>
+        /// Writes a field into the condition of a step, as WQL calls it in the language the
+        /// workspace is created in.
+        /// </summary>
+        /// <param name="name">The English name of the field.</param>
+        /// <returns>The placeholder.</returns>
+        protected static string FieldOf(string name)
+        {
+            return "{field:" + TemplateText.Key(name) + "}";
         }
 
         /// <summary>
