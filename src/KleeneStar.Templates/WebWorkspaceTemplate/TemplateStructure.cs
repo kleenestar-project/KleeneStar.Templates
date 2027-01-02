@@ -1,3 +1,4 @@
+using KleeneStar.Core.WebWorkflow.PostFunctions;
 using KleeneStar.Core.WebWorkspaceTemplate;
 using KleeneStar.Model.Entities;
 using System;
@@ -147,10 +148,13 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
         /// <param name="to">The state it enters.</param>
         /// <param name="validator">What has to hold when it is executed: an expression over the
         /// validators the core ships.</param>
+        /// <param name="portal">Whether the requester takes it in the customer portal:
+        /// <see cref="PortalAcceptPostFunction.RuleKey"/> to confirm the result,
+        /// <see cref="PortalRejectPostFunction.RuleKey"/> to say what is still open.</param>
         /// <returns>The transition.</returns>
-        public static WorkspaceTemplateTransition Transition(string name, string from, string to, string validator = null)
+        public static WorkspaceTemplateTransition Transition(string name, string from, string to, string validator = null, string portal = null)
         {
-            return new WorkspaceTemplateTransition { Name = name, From = from, To = to, Validator = validator };
+            return new WorkspaceTemplateTransition { Name = name, From = from, To = to, Validator = validator, PostFunctions = portal is null ? [] : [portal] };
         }
 
         /// <summary>

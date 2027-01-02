@@ -293,6 +293,7 @@ text.conference=Conference
 text.confidence=Confidence
 text.configuration_item=Configuration Item
 text.confirm=Confirm
+text.confirm_and_close=Confirm and close
 text.confirmed=Confirmed
 text.confirmed_and_closed=Confirmed and closed.
 text.connected_to=Connected to

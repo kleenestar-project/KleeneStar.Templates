@@ -1,3 +1,4 @@
+using KleeneStar.Core.WebWorkflow.PostFunctions;
 using KleeneStar.Core.WebWorkspaceTemplate;
 using KleeneStar.Model.Entities;
 using KleeneStar.Templates.WebWorkspaceTemplate;
@@ -183,6 +184,32 @@ namespace KleeneStar.Templates.Test.WebWorkspaceTemplate
                 }
 
                 Assert.True(reached.SetEquals(states), $"{name}: unreachable states {string.Join(", ", states.Except(reached))}.");
+            }
+        }
+
+        /// <summary>
+        /// What a requester confirms leads to the one confirmed state, never to a refusal, and what
+        /// they complain about leads back into the work, from the same state. The classes of the
+        /// service desk ask them both, and no other template does.
+        /// </summary>
+        [Fact]
+        public void RequestersAnswerWhatTheServiceDeskDid()
+        {
+            var asked = AllClasses
+                .Where(x => x.Class.Workflow?.Transitions.Any(y => y.PostFunctions.Any(z => z.StartsWith("portal.", StringComparison.Ordinal))) == true)
+                .Select(x => x.Class)
+                .ToList();
+
+            Assert.Equal(["Incident", "ServiceRequest", "Ticket"], asked.Select(x => x.Name).Order());
+
+            foreach (var workflow in asked.Select(x => x.Workflow))
+            {
+                var accept = Assert.Single(workflow.Transitions, x => x.PostFunctions.Contains(PortalAcceptPostFunction.RuleKey));
+                var reject = Assert.Single(workflow.Transitions, x => x.PostFunctions.Contains(PortalRejectPostFunction.RuleKey));
+
+                Assert.Equal(("Confirm and close", "Closed"), (En(accept.Name), En(accept.To)));
+                Assert.Equal(accept.From, reject.From);
+                Assert.NotEqual(WorkspaceTemplateStatus.Done, workflow.Statuses.Single(x => x.Name == reject.To).Category);
             }
         }
 

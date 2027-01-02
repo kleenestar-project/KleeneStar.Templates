@@ -1,3 +1,4 @@
+using KleeneStar.Core.WebWorkflow.PostFunctions;
 using KleeneStar.Core.WebWorkspaceTemplate;
 using KleeneStar.Model.Entities;
 using System.Collections.Generic;
@@ -213,8 +214,8 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                         Transition("Ask customer", "Triage", "Waiting for Customer"),
                         Transition("Customer replied", "Waiting for Customer", "Triage"),
                         Transition("Answer", "Triage", "Answered"),
-                        Transition("Reopen", "Answered", "Triage"),
-                        Transition("Close", "Answered", "Closed")
+                        Transition("Reopen", "Answered", "Triage", portal: PortalRejectPostFunction.RuleKey),
+                        Transition("Confirm and close", "Answered", "Closed", portal: PortalAcceptPostFunction.RuleKey)
                     ]
                 ),
                 calendars: [BusinessHours],
@@ -271,8 +272,8 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                         Transition("Put on hold", "In Progress", "On Hold"),
                         Transition("Resume", "On Hold", "In Progress"),
                         Transition("Resolve", "In Progress", "Resolved"),
-                        Transition("Reopen", "Resolved", "In Progress"),
-                        Transition("Close", "Resolved", "Closed"),
+                        Transition("Reopen", "Resolved", "In Progress", portal: PortalRejectPostFunction.RuleKey),
+                        Transition("Confirm and close", "Resolved", "Closed", portal: PortalAcceptPostFunction.RuleKey),
                         Transition("Cancel", "New", "Cancelled"),
                         Transition("Cancel", "Assigned", "Cancelled")
                     ]
@@ -383,8 +384,8 @@ namespace KleeneStar.Templates.WebWorkspaceTemplate
                         Transition("Ask customer", "Fulfilment", "Pending Customer"),
                         Transition("Customer replied", "Pending Customer", "Fulfilment"),
                         Transition("Fulfil", "Fulfilment", "Fulfilled"),
-                        Transition("Reopen", "Fulfilled", "Fulfilment"),
-                        Transition("Close", "Fulfilled", "Closed")
+                        Transition("Reopen", "Fulfilled", "Fulfilment", portal: PortalRejectPostFunction.RuleKey),
+                        Transition("Confirm and close", "Fulfilled", "Closed", portal: PortalAcceptPostFunction.RuleKey)
                     ]
                 ),
                 calendars: [BusinessHours],
